@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telugu Moral Story Animator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ramabhadra&family=Mallanna&family=Mandali&family=Noto+Sans+Telugu:wght@800&family=Tenali+Ramakrishna&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--tx:#1c1f2a;--mut:#667;--card:#fff;--bd:#e3e5ee;--ac:#c2410c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14151c;--tx:#eceef6;--mut:#9aa;--card:#1d1f2a;--bd:#2c2f3d}}
+:root[data-theme="dark"]{--bg:#14151c;--tx:#eceef6;--mut:#9aa;--card:#1d1f2a;--bd:#2c2f3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Telugu","Nirmala UI",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 14px 40px;text-align:center}h1{font-size:1.3rem;margin:0 0 4px}.sub{color:var(--mut);font-size:.88rem;margin:0 0 12px}
+.screen{position:relative;aspect-ratio:9/16;width:min(100%,360px);margin:0 auto;border-radius:14px;overflow:hidden;background:#000;text-align:left}
+#art{width:100%;height:100%;animation:none}#art svg{width:100%;height:100%;display:block}
+.zoom0{animation:z0 18s ease-out forwards}.zoom1{animation:z1 18s ease-out forwards}
+@keyframes z0{from{transform:scale(1)}to{transform:scale(1.1)}}@keyframes z1{from{transform:scale(1.1)}to{transform:scale(1)}}
+.bob{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.wave{transform-box:fill-box;transform-origin:50% 0;animation:wave .9s ease-in-out infinite alternate}@keyframes wave{from{transform:rotate(-55deg)}to{transform:rotate(20deg)}}
+.arm,.arm2{transform-box:fill-box;transform-origin:50% 0;animation:arm 2.6s ease-in-out infinite alternate}.arm2{animation-delay:.8s}@keyframes arm{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(50px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.glow{animation:glow 1.2s ease-in-out infinite alternate}@keyframes glow{from{opacity:.7}to{opacity:1}}
+.flick{animation:glow .5s ease-in-out infinite alternate}.tear{animation:tear 1.6s ease-in infinite}@keyframes tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(26px);opacity:0}}
+.lab{position:absolute;top:13%;left:0;right:0;text-align:center;font-weight:900;font-size:1rem;color:#ffd400;text-transform:uppercase;display:none}
+.cap{position:absolute;left:8px;right:8px;bottom:11%;text-align:center;font-weight:800;font-size:clamp(1.05rem,5vw,1.3rem);line-height:1.35;color:#ffd400}
+.lab,.cap{text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,0 3px 8px rgba(0,0,0,.7)}
+.badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:20px;padding:3px 10px;font-size:.75rem}
+#moral{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle,#7c2d12,#1c0a05)}
+#mt{color:#ffd400;font-weight:900;font-size:1.5rem;line-height:1.5;text-shadow:0 0 18px #f59e0b;animation:pop 1.6s ease-out both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:var(--ac);color:#fff;cursor:pointer}button.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;gap:8px;justify-content:center;margin-top:10px}#vn{color:var(--mut);font-size:.82rem;margin-top:8px}
+
+:root{--f:"Ramabhadra";--w:400}
+.cap,.lab,#mt{font-family:var(--f),"Noto Sans Telugu","Nirmala UI",sans-serif;font-weight:var(--w)}
+.cap{font-size:clamp(1.15rem,5.4vw,1.4rem);line-height:1.45}
+#fs{margin-top:10px}
+</style></head><body><main>
+<h1>🪔 నిజాయితీ – Sample Telugu Story</h1>
+<p class="sub">Animated demo (about 2 minutes): characters walk, pick up, hand over and receive objects.</p>
+<div class="screen"><div id="art"></div><div class="lab" id="lab"></div><div class="cap" id="cap"></div><div class="badge" id="badge"></div><div id="moral"><div id="mt"></div></div><div id="start"><button id="go">▶ Play demo</button></div></div>
+<div class="row"><button class="sec" id="play">⏸ Pause</button><button class="sec" id="replay">↺ Replay</button></div>
+<div class="row"><select id="fs" aria-label="Subtitle font"><option value="Ramabhadra" data-w="400">Font: Ramabhadra</option><option value="Mallanna" data-w="400">Font: Mallanna</option><option value="Mandali" data-w="400">Font: Mandali</option><option value="Noto Sans Telugu" data-w="800">Font: Noto Sans Telugu</option><option value="Tenali Ramakrishna" data-w="400">Font: Tenali Ramakrishna</option></select></div>
+<div id="vn"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const INK='stroke="#1a0f0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="640" fill="url(#sk)"/>`;
+const ground=c=>`<rect y="520" width="360" height="120" fill="${c}"/><path d="M0 520 L360 520" ${INK}/>`;
+const cloud=(x,y)=>`<g class="drift"><ellipse cx="${x}" cy="${y}" rx="40" ry="14" fill="#fff" opacity=".9"/><ellipse cx="${x+22}" cy="${y-9}" rx="26" ry="14" fill="#fff" opacity=".9"/></g>`;
+const tree=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-9" y="-90" width="18" height="90" fill="#6b3f1d" ${INK}/><g class="sway"><ellipse cy="-120" rx="52" ry="46" fill="#3a8a3a" ${INK}/><ellipse cx="-24" cy="-96" rx="30" ry="26" fill="#2f7a31" ${INK}/><ellipse cx="26" cy="-100" rx="30" ry="26" fill="#47a047" ${INK}/></g></g>`;
+const hut=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-70" y="-100" width="140" height="100" fill="#e8d3a8" ${INK}/><path d="M-90 -100 L0 -170 L90 -100Z" fill="#b5842f" ${INK}/><rect x="-18" y="-64" width="36" height="64" rx="4" fill="#7a4a22" ${INK}/><rect x="36" y="-80" width="24" height="24" fill="#9ad4ff" ${INK}/></g>`;
+const sun=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const pouch=(x,y)=>`<g class="glow" transform="translate(${x} ${y})"><ellipse cy="-4" rx="44" ry="12" fill="#ffe070" opacity=".55"/><path d="M-22 0 Q-30 -34 -10 -44 L10 -44 Q30 -34 22 0Z" fill="#8a4b1c" ${INK}/><path d="M-10 -44 Q0 -58 10 -44" fill="none" ${INK}/><circle cy="-20" r="9" fill="#ffd34d" ${INK}/></g>`;
+const BG={
+ road:()=>sky("#ff9a5a","#ffe3b0")+sun(80,230,44,"#fff3b0")+`<path d="M0 440 Q90 350 180 440 T360 410 L360 520 L0 520Z" fill="#c9784a" ${INK}/>`+tree(300,540)+ground("#c28a4e")+`<path d="M110 640 L170 520 L230 520 L310 640Z" fill="#dcb070"/>`,
+ inside:()=>`<rect width="360" height="640" fill="#f3c26b"/><rect y="520" width="360" height="120" fill="#9c5a2b"/><path d="M0 520H360" ${INK}/><rect x="230" y="180" width="90" height="110" fill="#9ad4ff" ${INK}/><path d="M275 180V290M230 235H320" ${INK}/><g class="flick"><ellipse cx="70" cy="300" rx="34" ry="44" fill="#ffd34d" opacity=".5"/><path d="M56 324h28l-4-16h-20z" fill="#c07a1f" ${INK}/><path d="M70 308Q60 290 70 278Q80 290 70 308Z" fill="#ff7a1a"/></g><rect x="30" y="326" width="80" height="8" fill="#6b3f1d" ${INK}/><ellipse cx="180" cy="604" rx="160" ry="22" fill="#b34a3a"/>`,
+ square:()=>sky("#7ec8ff","#e8f6ff")+cloud(70,110)+cloud(250,170)+hut(60,545,.8)+hut(305,530,.7)+tree(190,520,.8)+ground("#c9a15f"),
+ field:()=>sky("#ff8a3d","#ffe08a")+sun(180,270,70,"#fff1a8")+`<path d="M0 450 Q100 400 200 450 T360 430 L360 520 L0 520Z" fill="#b8742f" ${INK}/>`+ground("#d9a62a")+`<path d="M0 565L360 545M0 610L360 590" stroke="#a87a10" stroke-width="4"/>`+tree(40,545,.8),
+ sunset:()=>sky("#5b3a8a","#ff9a5a")+sun(250,420,60,"#ffd27a")+cloud(80,120)+hut(255,545,1.1)+tree(55,545,1.2)+ground("#7a5a3a")
+};
+
+const E=["n","h","w","s"];
+function rig(i,o){
+ const w=o.belly?60:44,fem=o.fem,sk=o.skin,top=o.top,bot="#f1ebdc",cl=fem?"#c0392b":top,id=n=>`c${i}${n}`;
+ const arm=(n,x)=>`<g id="${id(n)}"><rect x="${x-10}" y="-176" width="20" height="74" rx="10" fill="${cl}" ${INK}/><circle cx="${x}" cy="-98" r="11" fill="${sk}" ${INK}/></g>`;
+ const leg=(n,x)=>`<g id="${id(n)}"><rect x="${x-10}" y="-100" width="20" height="${fem?94:46}" fill="${fem?top:bot}" ${INK}/>${fem?"":`<rect x="${x-8}" y="-56" width="16" height="48" fill="${sk}" ${INK}/>`}<ellipse cx="${x+3}" cy="-6" rx="15" ry="8" fill="${sk}" ${INK}/></g>`;
+ let g=`<g id="${id("r")}"><ellipse rx="${w+26}" ry="10" fill="rgba(0,0,0,.25)"/><g id="${id("b")}"><g id="${id("lg")}">${leg("l1",-16)}${leg("l2",16)}<path d="${fem?`M${-w} -108 L${-w-10} -30 L${w+10} -30 L${w} -108Z`:`M${-w+4} -104 L${-w-2} -46 L${w+2} -46 L${w-4} -104Z`}" fill="${fem?top:bot}" ${INK}/></g><g id="${id("t")}">`;
+ g+=arm("aB",-w-6);
+ g+=`<rect x="${-w}" y="-182" width="${2*w}" height="${o.belly?96:84}" rx="${o.belly?44:22}" fill="${top}" ${INK}/>`;
+ if(fem)g+=`<rect x="${-w+4}" y="-182" width="${2*w-8}" height="36" rx="14" fill="#c0392b"/><path d="M${-w+8} -146 L${w-8} -100" stroke="#ffd34d" stroke-width="8"/>`;
+ else if(o.belly)g+=`<path d="M-26 -178 Q0 -148 26 -178" stroke="#ffd34d" stroke-width="6" fill="none"/>`;
+ else g+=`<path d="M-30 -180 L34 -100" stroke="#e0b030" stroke-width="14" stroke-linecap="round"/>`;
+ g+=`<circle cx="-38" cy="-216" r="8" fill="${sk}" ${INK}/><circle cx="38" cy="-216" r="8" fill="${sk}" ${INK}/><circle cy="-218" r="38" fill="${sk}" ${INK}/>`;
+ g+=fem?`<path d="M-40 -220 Q-44 -268 0 -266 Q44 -268 40 -220 Q32 -250 0 -250 Q-32 -250 -40 -220Z" fill="#1a0f0a"/><circle cy="-274" r="15" fill="#1a0f0a"/><circle cy="-236" r="3.5" fill="#d00"/>`:`<path d="M-42 -228 Q-44 -282 0 -284 Q44 -282 42 -228 Q0 -246 -42 -228Z" fill="${o.turban}" ${INK}/><ellipse cy="-286" rx="14" ry="10" fill="${o.turban}" ${INK}/>`;
+ const ey=(cx,ry)=>`<ellipse cx="${cx}" cy="-220" rx="9" ry="${ry}" fill="#fff" ${INK}/><circle cx="${cx}" cy="-219" r="4.5" fill="#222"/>`;
+ g+=`<g id="${id("f_n")}">${ey(-15,10)+ey(15,10)}</g>`;
+ g+=`<g id="${id("f_h")}" style="display:none"><path d="M-24 -218 Q-15 -231 -6 -218 M6 -218 Q15 -231 24 -218" fill="none" ${INK}/></g>`;
+ g+=`<g id="${id("f_w")}" style="display:none">${ey(-15,13)+ey(15,13)}<path d="M-26 -244 Q-16 -254 -6 -244 M26 -244 Q16 -254 6 -244" ${INK} fill="none"/></g>`;
+ g+=`<g id="${id("f_s")}" style="display:none">${ey(-15,10)+ey(15,10)}<path d="M-26 -232 L-8 -242 M26 -232 L8 -242" ${INK} fill="none"/><ellipse class="tear" cx="-17" cy="-208" rx="3" ry="6" fill="#6ec1ff"/></g>`;
+ if(!fem)g+=`<path d="M-20 -204 Q-9 -214 0 -206 Q9 -214 20 -204 Q9 -199 0 -203 Q-9 -199 -20 -204Z" fill="#1a0f0a"/>`;
+ g+=`<path id="${id("m_n")}" d="M-9 -194 Q0 -188 9 -194" fill="none" ${INK}/><path id="${id("m_h")}" d="M-13 -197 Q0 -176 13 -197Z" fill="#7a1f1f" ${INK} style="display:none"/><ellipse id="${id("m_w")}" cy="-190" rx="7" ry="9" fill="#7a1f1f" ${INK} style="display:none"/><path id="${id("m_s")}" d="M-10 -190 Q0 -200 10 -190" fill="none" ${INK} style="display:none"/><ellipse id="${id("mo")}" cy="-191" rx="8" ry="7" fill="#7a1f1f" ${INK} style="display:none"/>`;
+ g+=arm("aF",w+6);
+ return g+"</g></g></g>";
+}
+const prop=(p,i)=>`<g id="p${i}"><ellipse id="p${i}g" class="glow" cy="22" rx="42" ry="10" fill="#ffe070" opacity=".6"/><path d="M-20 20 Q-28 -10 -9 -20 L9 -20 Q28 -10 20 20Z" fill="${p.color}" ${INK}/><path d="M-9 -20 Q0 -32 9 -20" fill="none" ${INK}/><circle cy="2" r="8" fill="#ffd34d" ${INK}/></g>`;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const T=(o,k,to,d)=>({s:0,tick(dt){if(this.f===undefined)this.f=o[k];this.s+=dt;const q=Math.min(1,this.s/d);o[k]=this.f+(to-this.f)*ease(q);return q>=1;}});
+const W=(c,to,d)=>({s:0,tick(dt){if(this.f===undefined){this.f=c.x;c.dir=to>=c.x?1:-1;c.walking=true;}this.s+=dt;const q=Math.min(1,this.s/d);c.x=this.f+(to-this.f)*q;if(q>=1)c.walking=false;return q>=1;}});
+const Z=d=>({s:0,tick(dt){this.s+=dt;return this.s>=d;}});
+const Do=f=>({tick(){f();return true;}});
+const par=a=>({tick(dt){let d=true;for(const s of a){if(!s.dn){if(s.tick(dt))s.dn=true;else d=false;}}return d;}});
+const rep=(n,f)=>Array.from({length:n},()=>f()).flat();
+const em=(c,e)=>Do(()=>{c.emo=e;});
+const give=(p,c,side)=>Do(()=>{p.held={c,side};});
+const pick=(c,p)=>[par([T(c,"cr",50,650),T(c,"lean",36,650),T(c,"aF",40,650)]),give(p,c,"F"),Z(250),par([T(c,"cr",0,650),T(c,"lean",0,650),T(c,"aF",45,650)])];
+const wave=c=>[...rep(4,()=>[T(c,"aB",135,350),T(c,"aB",170,350)]),T(c,"aB",0,400)];
+const R="Ramu",S="Sita",D="Dhanaiah";
+const rm=o=>({name:R,skin:"#b4693a",turban:"#d9531e",top:"#fbf7ee",...o}),mer=o=>({name:D,skin:"#c0764a",turban:"#7b1e3a",belly:1,top:"#f7efe0",...o}),sita=o=>({name:S,skin:"#c07a4a",fem:1,top:"#2e8b57",...o});
+const SC=[
+ {bg:"road",c:[rm({x:-70,y:600})],p:[{x:285,y:588,color:"#8a4b1c"}],
+  l:[["","తెల్లవారుతోంది. రాము అనే పేద రైతు పొలానికి నడుచుకుంటూ వెళ్తున్నాడు."],[R,"అరే! అక్కడ ఏదో బంగారంలా మెరుస్తోంది!"],["","రాము దగ్గరకు వెళ్ళి, వంగి ఆ సంచిని చేతిలోకి తీసుకున్నాడు."],[R,"అబ్బా! ఇదంతా బంగారమా!"]],
+  a:[C=>[[W(C[0],120,5200)]],C=>[[em(C[0],"w"),T(C[0],"aF",85,600),Z(1400),T(C[0],"aF",0,500)]],(C,P)=>[[W(C[0],198,2400),...pick(C[0],P[0])]],C=>[[em(C[0],"w"),T(C[0],"aF",75,600)]]]},
+ {bg:"inside",c:[sita({x:90,y:610,emo:"s"}),rm({x:430,y:610,dir:-1,aF:45})],p:[{x:0,y:0,color:"#8a4b1c",h:[1,"F"]}],
+  l:[["","ఇంట్లో భార్య సీత ఆకలితో ఎదురు చూస్తోంది."],[S,"ఏమండీ, ఆ సంచిలో ఏముంది?"],[R,"బంగారం సీతా. కానీ ఇది మనది కాదు."],[S,"ఈ బంగారంతో మన కష్టాలన్నీ తీరిపోతాయి కదా!"],[R,"కష్టపడి సంపాదించినదే మనది. వేరొకరు ఎంత బాధపడుతున్నారో!"],[S,"మీరు చెప్పింది నిజమే. వెళ్ళి ఇచ్చేయండి."]],
+  a:[C=>[[W(C[1],262,2600)]],C=>[[em(C[0],"w")]],C=>[[em(C[1],"n"),T(C[1],"aF",90,500),Z(900),T(C[1],"aF",45,500)]],C=>[[em(C[0],"s"),par([T(C[0],"aF",100,500),T(C[0],"aB",100,500)]),Z(1200),par([T(C[0],"aF",0,500),T(C[0],"aB",0,500)])]],C=>[[T(C[1],"aB",100,500),Z(1200),T(C[1],"aB",0,500)]],C=>[[em(C[0],"h"),Z(1300),W(C[1],-90,3200)]]]},
+ {bg:"square",c:[mer({x:110,y:600,emo:"s"}),rm({x:430,y:600,dir:-1,aF:45})],p:[{x:0,y:0,color:"#8a4b1c",h:[1,"F"]}],
+  l:[["","ఊరి మధ్యలో ధనయ్య అనే వ్యాపారి ఏడుస్తున్నాడు."],[D,"అయ్యో! నా బంగారు సంచి పోయింది! నేనేం చేయను!"],["","అదే సమయంలో రాము అక్కడికి వచ్చాడు."],[R,"అయ్యా, ఎందుకు ఏడుస్తున్నారు?"],[D,"నా సంచి ఎక్కడో పడిపోయింది. అందులో నా కష్టమంతా ఉంది."]],
+  a:[C=>[[W(C[0],66,1500),W(C[0],82,1500)]],C=>[[par([T(C[0],"aF",150,600),T(C[0],"aB",150,600)]),Z(1300),par([T(C[0],"aF",30,700),T(C[0],"aB",30,700)])]],C=>[[W(C[1],312,3300)]],C=>[[em(C[1],"n")]],C=>[[em(C[0],"s"),T(C[0],"aB",90,500),Z(1200),T(C[0],"aB",0,500)]]]},
+ {bg:"square",c:[mer({x:82,y:600,emo:"s"}),rm({x:312,y:600,dir:-1,aF:45})],p:[{x:0,y:0,color:"#8a4b1c",h:[1,"F"]}],
+  l:[[R,"ఇదిగో అయ్యా, మీ సంచి. ఈ ఉదయం దారిలో దొరికింది."],[D,"అరే! ఇది నా సంచే! ఒక్క నాణెం కూడా తగ్గలేదు!"],["","రాము నిజాయితీకి ధనయ్య ఆశ్చర్యపోయాడు."],[D,"ఈ రోజుల్లో ఇలాంటి మంచి మనిషి చాలా అరుదు!"]],
+  a:[(C,P)=>[[T(C[1],"aF",95,700),Z(900),T(C[1],"aF",0,600)],[Z(600),em(C[0],"w"),T(C[0],"aF",95,600),give(P[0],C[0],"F"),Z(300),T(C[0],"aF",60,600)]],C=>[[em(C[0],"h"),T(C[0],"aF",130,600),Z(1200),T(C[0],"aF",60,600)],[em(C[1],"h")]],C=>[[Z(600)]],C=>[[T(C[0],"aB",100,500),Z(900),T(C[0],"aB",0,500)]]]},
+ {bg:"square",c:[mer({x:82,y:600,emo:"h",aF:45}),rm({x:312,y:600,dir:-1,emo:"h"})],p:[{x:0,y:0,color:"#2e7d32",h:[0,"F"]}],
+  l:[[D,"ఇదిగో, నీ నిజాయితీకి చిన్న బహుమతి."],[R,"వద్దు అయ్యా. నేను నా ధర్మం మాత్రమే చేశాను."],[D,"నా సంతోషం కోసం తీసుకో రామూ."],["","రాము కళ్ళల్లో ఆనందభాష్పాలు నిండాయి."]],
+  a:[C=>[[T(C[0],"aF",95,700)]],C=>[[em(C[1],"n"),...rep(3,()=>[T(C[1],"aB",70,280),T(C[1],"aB",20,280)]),T(C[1],"aB",0,300)]],(C,P)=>[[em(C[1],"h"),T(C[1],"aF",95,600),give(P[0],C[1],"F"),Z(200),T(C[1],"aF",45,500)],[Z(800),T(C[0],"aF",0,500)]],C=>[[Z(800)]]]},
+ {bg:"field",c:[mer({x:-60,y:600,emo:"h"}),rm({x:-150,y:600,emo:"h",aF:45})],p:[{x:0,y:0,color:"#2e7d32",h:[1,"F"]}],
+  l:[["","ఇద్దరూ కలిసి ధనయ్య పొలాల వైపు నడిచారు."],[D,"రామూ, ఇక నుంచి నా పొలాలన్నీ నువ్వే చూసుకో."],[D,"ప్రతి నెలా నీకు మంచి జీతం ఇస్తాను."],[R,"మీ దయ అయ్యా! ఎప్పుడూ నమ్మకంగా ఉంటాను."]],
+  a:[C=>[[W(C[0],230,6500)],[Z(700),W(C[1],120,6500)]],C=>[[T(C[0],"aF",100,600),Z(1500),T(C[0],"aF",0,500)]],null,C=>[[par([T(C[1],"lean",20,500),T(C[1],"aB",60,500)]),Z(1200),par([T(C[1],"lean",0,500),T(C[1],"aB",0,500)])]]]},
+ {bg:"sunset",c:[rm({x:-70,y:605,emo:"h",aF:45}),sita({x:300,y:605,dir:-1})],p:[{x:0,y:0,color:"#2e7d32",h:[0,"F"]}],
+  l:[["","సాయంత్రం రాము ఇంటికి తిరిగి వచ్చాడు."],[S,"ఏమండీ, ఎందుకింత ఆలస్యం? ఆ సంచి ఏమైంది?"],[R,"సంచి యజమానికి ఇచ్చేశాను. ఆయన ఈ బహుమతి ఇచ్చారు."],[S,"అబ్బా! నిజాయితీకి దేవుడు తోడుంటాడు!"]],
+  a:[C=>[[W(C[0],70,4200)]],C=>[[em(C[1],"w")]],(C,P)=>[[T(C[0],"aF",95,600),Z(900),T(C[0],"aF",0,500)],[Z(800),T(C[1],"aF",95,600),give(P[0],C[1],"F"),Z(200),T(C[1],"aF",45,500)]],C=>[[em(C[1],"h"),em(C[0],"h"),par([T(C[1],"aF",150,500),T(C[1],"aB",150,500)])]]]},
+ {bg:"sunset",c:[rm({x:120,y:605,emo:"h"}),sita({x:240,y:605,dir:-1,emo:"h"})],p:[],
+  l:[["","ఆ రోజు నుంచి రాము, సీత ఎప్పుడూ ఆకలితో పడుకోలేదు."],["","నిజాయితీగా ఉన్నవారికి మంచి రోజులు తప్పకుండా వస్తాయి."]],
+  a:[C=>[wave(C[0]),wave(C[1])],C=>[wave(C[0]),wave(C[1])]]}
+];
+const MORAL="నిజాయితీయే అసలైన సంపద.";
+let C=[],P=[],tracks=[],curK=-1,curJ=0,rt=0,sd=false,ad=false,playing=false,timer=null,tok=0,actx=null,mus=null,mk=0,last=0,time=0;
+const voice=()=>{try{return speechSynthesis.getVoices().find(v=>/^te/i.test(v.lang));}catch(e){return null;}};
+function build(k){
+ const s=SC[k];
+ C=s.c.map((o,i)=>({x:0,y:600,s:1,dir:1,emo:"n",aF:0,aB:0,lean:0,cr:0,ph:0,walking:false,talk:false,i,...o}));
+ P=s.p.map(o=>({x:0,y:0,held:null,...o}));P.forEach(p=>{if(p.h)p.held={c:C[p.h[0]],side:p.h[1]};});
+ const a=$("art");a.className="";void a.offsetWidth;
+ a.innerHTML=`<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">${BG[s.bg]()}${C.map((c,i)=>rig(i,c)).join("")}${P.map(prop).join("")}</svg>`;
+ a.className="zoom"+(k%2);
+ C.forEach((c,i)=>{const g=n=>$(`c${i}${n}`);c.r=g("r");c.b=g("b");c.lg=g("lg");c.l1=g("l1");c.l2=g("l2");c.t=g("t");c.eB=g("aB");c.eF=g("aF");c.mo=g("mo");c.f={};c.m={};E.forEach(e=>{c.f[e]=g("f_"+e);c.m[e]=g("m_"+e);});c._e="n";});
+ P.forEach((p,i)=>{p.el=$("p"+i);p.gl=$("p"+i+"g");});
+ $("badge").textContent=`Scene ${k+1}/${SC.length}`;curK=k;
+}
+function hand(c,side){
+ const sx=(side==="F"?1:-1)*((c.belly?60:44)+6),a=(side==="F"?c.aF:c.aB)*Math.PI/180,l=c.lean*Math.PI/180;
+ const hx=sx+72*Math.sin(a),dy=-170+72*Math.cos(a)+100;
+ const X=hx*Math.cos(l)-dy*Math.sin(l),Y=hx*Math.sin(l)+dy*Math.cos(l)-100+c.cr;
+ return{x:c.x+c.dir*c.s*X,y:c.y+c.s*Y};
+}
+function render(dt){
+ if(!C.length)return;
+ C.forEach(c=>{
+  if(c.walking&&playing)c.ph+=dt*.0095;
+  const sw=c.walking?Math.sin(c.ph):0,held=P.some(p=>p.held&&p.held.c===c&&p.held.side==="F");
+  const bob=c.walking?-Math.abs(Math.sin(c.ph))*6:Math.sin(time/450+c.i)*-2;
+  const aB=c.aB+(c.walking?16*sw:0),aF=c.aF+(c.walking&&!held?-16*sw:0),w=(c.belly?60:44)+6;
+  c.r.setAttribute("transform",`translate(${c.x} ${c.y}) scale(${c.dir*c.s} ${c.s})`);
+  c.b.setAttribute("transform",`translate(0 ${bob})`);
+  c.lg.setAttribute("transform",`scale(1 ${(94-c.cr)/94})`);
+  c.l1.setAttribute("transform",`rotate(${28*sw} -16 -100)`);c.l2.setAttribute("transform",`rotate(${-28*sw} 16 -100)`);
+  c.t.setAttribute("transform",`translate(0 ${c.cr}) rotate(${c.lean} 0 -100)`);
+  c.eB.setAttribute("transform",`rotate(${-aB} ${-w} -170)`);c.eF.setAttribute("transform",`rotate(${-aF} ${w} -170)`);
+  if(c._e!==c.emo){E.forEach(e=>{c.f[e].style.display=e===c.emo?"":"none";});c._e=c.emo;}
+  const open=c.talk&&Math.floor(time/140)%2===0;
+  E.forEach(e=>{c.m[e].style.display=(!open&&e===c.emo)?"":"none";});c.mo.style.display=open?"":"none";
+ });
+ P.forEach(p=>{if(p.held){const h=hand(p.held.c,p.held.side);p.x=h.x;p.y=h.y+12;}p.el.setAttribute("transform",`translate(${p.x} ${p.y})`);p.gl.style.display=p.held?"none":"";});
+}
+function frame(ts){
+ requestAnimationFrame(frame);const dt=Math.min(50,ts-last);last=ts;
+ if(playing&&C.length){time+=dt;let all=true;for(const t of tracks){if(t.i<t.steps.length){all=false;if(t.steps[t.i].tick(dt))t.i++;}}
+  if(!ad&&all){ad=true;tryNext();}}
+ render(dt);
+}
+requestAnimationFrame(frame);
+function speak(txt,done){
+ const my=++tok;let f=false;const fin=()=>{if(f||my!==tok)return;f=true;clearTimeout(timer);setTimeout(()=>{if(my===tok)done();},200);};
+ const v=voice();
+ if(v){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=.92;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);}catch(e){}}
+ timer=setTimeout(fin,Math.max(2300,txt.length*(v?170:80)));
+}
+function tryNext(){
+ if(!(sd&&ad))return;const my=rt;
+ setTimeout(()=>{if(my!==rt||!playing)return;const s=SC[curK];if(curJ+1<s.l.length)run(curK,curJ+1);else if(curK+1<SC.length)run(curK+1,0);else moral();},300);
+}
+function run(k,j){
+ clearTimeout(timer);rt++;if(j===0||curK!==k)build(k);curJ=j;sd=false;ad=false;
+ const s=SC[k],L=s.l[j];
+ $("moral").style.display="none";$("lab").textContent=L[0];$("lab").style.display=L[0]?"block":"none";$("cap").textContent=L[1];
+ const f=s.a[j];tracks=f?f(C,P).map(st=>({steps:st,i:0})):[];ad=!tracks.length;
+ C.forEach(c=>{c.talk=false;});const sp=C.find(c=>c.name===L[0]);if(sp)sp.talk=true;
+ speak(L[1],()=>{sd=true;if(sp)sp.talk=false;tryNext();});
+}
+function moral(){
+ C.forEach(c=>{c.talk=false;});$("lab").style.display="none";$("cap").textContent="";const m=$("mt");m.style.animation="none";void m.offsetWidth;m.style.animation="";
+ m.textContent="నీతి: "+MORAL;$("moral").style.display="flex";
+ speak("నీతి. "+MORAL,()=>{playing=false;$("play").textContent="▶ Play";stopMusic();});
+}
+function music(){
+ if(!actx||mus)return;const N=[261.6,293.7,329.6,392,440,392,329.6,293.7];
+ mus=setInterval(()=>{try{const o=actx.createOscillator(),g=actx.createGain(),n=mk++;o.type="triangle";o.frequency.value=N[n%8]*(n%16<8?1:.75);g.gain.setValueAtTime(.045,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.6);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.65);}catch(e){}},480);
+}
+function stopMusic(){clearInterval(mus);mus=null;}
+function halt(){playing=false;tok++;clearTimeout(timer);stopMusic();try{speechSynthesis.cancel();}catch(e){}}
+function begin(){halt();playing=true;$("play").textContent="⏸ Pause";music();run(0,0);}
+$("go").onclick=()=>{$("start").style.display="none";try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}
+ $("vn").textContent=voice()?"Telugu voice found on this device.":"No Telugu voice on this device: showing timed Telugu subtitles. Try Chrome on Android for voice.";begin();};
+$("play").onclick=()=>{if(playing){halt();$("play").textContent="▶ Play";}else{if($("moral").style.display==="flex"){begin();return;}playing=true;$("play").textContent="⏸ Pause";music();run(curK<0?0:curK,curK<0?0:curJ);}};
+$("replay").onclick=begin;
+$("fs").onchange=()=>{const o=$("fs").selectedOptions[0],r=document.documentElement.style;r.setProperty("--f",'"'+o.value+'"');r.setProperty("--w",o.dataset.w);};
+build(0);render(0);
+</script></body></html>
